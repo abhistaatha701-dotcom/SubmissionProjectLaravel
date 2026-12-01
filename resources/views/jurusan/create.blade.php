@@ -10,23 +10,56 @@
     <form action="{{ route('jurusan.store') }}" method="POST">
         @csrf
 
-        <label>Kode Jurusan</label>
+        <label>Kode Jurusan</label><br>
         <input type="text" name="kode"
             value="{{ old('kode') }}">
         @error('kode')
             <span style="color:red">{{ $message }}</span>
         @enderror
 
-        <br>
+        <br><br>
 
-        <label>Nama Jurusan</label>
+        <label>Nama Jurusan</label><br>
         <input type="text" name="nama"
             value="{{ old('nama') }}">
         @error('nama')
             <span style="color:red">{{ $message }}</span>
         @enderror
 
-        <br>
+        <br><br>
+
+        <label>Jenjang Pendidikan</label><br>
+        <select name="jenjang">
+            <option value="">-- Pilih Jenjang --</option>
+            <option value="S1" {{ old('jenjang') == 'S1' ? 'selected' : '' }}>S1</option>
+            <option value="S2" {{ old('jenjang') == 'S2' ? 'selected' : '' }}>S2</option>
+            <option value="S3" {{ old('jenjang') == 'S3' ? 'selected' : '' }}>S3</option>
+        </select>
+        @error('jenjang')
+            <span style="color:red">{{ $message }}</span>
+        @enderror
+
+        <br><br>
+
+        <label>Akreditasi</label><br>
+        <select name="akreditasi">
+            <option value="">-- Pilih Akreditasi --</option>
+            <option value="Unggul" {{ old('akreditasi') == 'Unggul' ? 'selected' : '' }}>Unggul</option>
+            <option value="Terakreditasi" {{ old('akreditasi') == 'Terakreditasi' ? 'selected' : '' }}>Terakreditasi</option>
+        </select>
+        @error('akreditasi')
+            <span style="color:red">{{ $message }}</span>
+        @enderror
+
+        <br><br>
+
+        <label>Keterangan</label><br>
+        <textarea name="keterangan" rows="4" cols="30">{{ old('keterangan') }}</textarea>
+        @error('keterangan')
+            <span style="color:red">{{ $message }}</span>
+        @enderror
+
+        <br><br>
 
         <button type="submit">Simpan</button>
         <a href="{{ route('jurusan.index') }}">Kembali</a>
