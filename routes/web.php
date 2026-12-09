@@ -7,6 +7,8 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
 use App\Http\Controllers\BeritaController;
+use App\Http\Controllers\PeminjamanController;
+
 
 // 1. Route Dasar
 
@@ -175,6 +177,18 @@ Route::get('/berita/create', [BeritaController::class, 'create'])
 
 Route::post('/berita', [BeritaController::class, 'store'])
     ->name('berita.store');
+
+Route::get('/', function () {
+    return redirect('/inner');
+});
+
+Route::controller(PeminjamanController::class)->group(function () {
+    Route::get('/inner', 'inner');
+    Route::get('/left', 'left');
+    Route::get('/relasi', 'relasi');
+    Route::get('/aktif', 'aktif');
+    Route::get('/jumlah', 'jumlah');
+});
 
     //Fallback
     Route::fallback(function () {

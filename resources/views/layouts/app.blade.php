@@ -2,19 +2,47 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>@yield('title', 'Portal Akademik')</title>
+    <title>@yield('judul')</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        nav {
+            margin-right: 14px;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th, td {
+            border: 1px solid #999;
+            padding: 6px 12px;
+        }
+
+        th {
+            background: #d9e2f3;
+        }
+    </style>
 </head>
+
 <body>
-    {{-- Navbar (Opsional, pastikan partials/navbar.blade.php juga dibuat jika dipakai) --}}
-    @include('partials.navbar')
 
-    <main style="padding: 20px;">
-        @yield('content')
-    </main>
+    <nav>
+        <a href="/inner">Inner Join</a>
+        <a href="/left">Left Join</a>
+        <a href="/relasi">Relasi</a>
+        <a href="/aktif">Anggota Aktif</a>
+        <a href="/jumlah">Jumlah Pinjaman</a>
+    </nav>
 
-    <footer>
-        <hr>
-        <p>&copy; {{ date('Y') }} Praktikum Laravel</p>
-    </footer>
+    <h2>@yield('judul')</h2>
+
+    @yield('isi')
+
 </body>
 </html>
